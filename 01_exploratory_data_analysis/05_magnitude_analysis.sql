@@ -20,7 +20,7 @@ FROM gold.dim_customers
 GROUP BY country
 ORDER BY total_customers DESC;
 
--- Result: United States leads with 7,482 customers, making it the primary customer market.
+-- United States leads with 7,482 customers, making it the primary customer market.
 
 -- Find total customers by gender
 SELECT
@@ -29,7 +29,7 @@ FROM gold.dim_customers
 GROUP BY gender
 ORDER BY total_customers DESC;
 
--- Result: Customer distribution is nearly balanced across genders.
+-- Customer distribution is nearly balanced across genders.
 
 -- Find total customers by marital status
 SELECT
@@ -38,7 +38,7 @@ FROM gold.dim_customers
 GROUP BY marital_status
 ORDER BY total_customers DESC;
 
--- Result: Married: 10,011 and Single: 8,743.
+-- Married: 10,011 and Single: 8,743.
 
 -- Find total customers by category
 SELECT
@@ -58,7 +58,7 @@ FROM gold.dim_products
 GROUP BY category
 ORDER BY avg_costs DESC;
 
--- Result: Bikes ($949) | Components ($264) | NULL ($28) | Clothing ($24) | Accessories ($13).
+-- Bikes ($949) | Components ($264) | NULL ($28) | Clothing ($24) | Accessories ($13).
 
 -- What is the total revenue generated for each category?
 SELECT
@@ -70,7 +70,7 @@ ON p.product_key = f.product_key
 GROUP BY p.category
 ORDER BY total_revenues DESC;
 
--- Result: Bikes generate the vast majority of total revenue. Despite having the highest average unit cost ($949), 
+-- Bikes generate the vast majority of total revenue. Despite having the highest average unit cost ($949), 
 -- their high selling price makes them the primary profit and revenue engine of the business.
 
 
@@ -89,7 +89,7 @@ c.first_name,
 c.last_name
 ORDER BY total_revenue DESC;
 
--- Result: Kaitlyn and Nicole are the top revenue-generating customers.
+-- Kaitlyn and Nicole are the top revenue-generating customers.
 
 -- What is the distribution of sold items across countries?
 SELECT
@@ -102,4 +102,4 @@ GROUP BY
 c.country
 ORDER BY total_sold_items DESC;
 
--- Result: United States leads in unit volume, followed by Australia and Canada.
+-- United States leads in unit volume, followed by Australia and Canada.
