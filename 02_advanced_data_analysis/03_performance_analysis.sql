@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-PERFORMANCE ANALYSIS (Year-over-Year & Average Comparison)
+Performance Analysis (Year-over-Year & Average Comparison)
 ===============================================================================
 Purpose:
     - Compare current yearly product sales against a target benchmark.
