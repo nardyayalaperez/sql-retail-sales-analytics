@@ -23,7 +23,7 @@ SUM(quantity) AS total_quantity
 FROM gold.fact_sales
 WHERE order_date IS NOT NULL
 GROUP BY YEAR (order_date), MONTH (order_date)
-ORDER BY YEAR (order_date), MONTH (order_date)
+ORDER BY YEAR (order_date), MONTH (order_date);
 
 -- 2013 was the peak year ($16,344,878), while 2014 shows partial data ($45,642). 
 -- December is consistently the strongest month and February the weakest.
@@ -37,7 +37,7 @@ SUM(quantity) AS total_quantity
 FROM gold.fact_sales
 WHERE order_date IS NOT NULL
 GROUP BY DATETRUNC(MONTH, order_date)
-ORDER BY DATETRUNC(MONTH, order_date)
+ORDER BY DATETRUNC(MONTH, order_date);
 
 -- Returns one chronological row per month from 2010-12-01 to 2014-01-01.
 
@@ -50,4 +50,4 @@ SUM(quantity) AS total_quantity
 FROM gold.fact_sales
 WHERE order_date IS NOT NULL
 GROUP BY FORMAT(order_date, 'yyyy-MMM')
-ORDER BY FORMAT(order_date, 'yyyy-MMM')
+ORDER BY FORMAT(order_date, 'yyyy-MMM');
