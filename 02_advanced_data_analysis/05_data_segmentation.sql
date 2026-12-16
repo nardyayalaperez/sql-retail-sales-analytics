@@ -34,12 +34,13 @@ GROUP BY cost_range
 ORDER BY total_products DESC;
 
 /* Most products fall into the lower-to-mid cost ranges ('Below 100' and '100-500'), 
-  while high-cost items ('Above 1000') represent a smaller share of the catalog. */
+  while high-cost items ('Above 1000') represent a smaller share of the catalog. 
 
 -- Group customers into three segments based on their spending behavior:
--- VIP: at least 12 months of history and spending more than €5,000
--- Regular: at least 12 months of history but spending €5,000 or less
--- New: lifespan less than 12 months
+
+*VIP: at least 12 months of history and spending more than €5,000
+*Regular: at least 12 months of history but spending €5,000 or less
+*New: lifespan less than 12 months */
 
 WITH customer_spending AS (
 SELECT
