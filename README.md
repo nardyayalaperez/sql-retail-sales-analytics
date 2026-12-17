@@ -12,7 +12,7 @@ Analysis of a bike retailer's sales data to understand which products, countries
 
 - **Most customers have a short purchase history.** 79.15% (14,631) are in the New segment (under 12 months between first and last purchase, which includes one-time buyers) and they generate 37.77% of revenue. *Recommendation:* a retention campaign aimed at second purchases. *(`05_data_segmentation.sql`)*
 
-- **165 catalog products have never been sold**, nearly all of them in the Components category, which has no sales at all. Seven products (pedals) have no category assigned (NULL), a data quality issue to fix at the source. Also, 0.77% of revenue has no country assigned ("n/a"). *(see `07_additional_analysis.sql`)*
+- **165 catalog products have never been sold**, nearly all of them in the Components category, which has no sales at all. Seven products (pedals) have no category assigned (NULL), a data quality issue to fix at the source. Also, 0.77% of revenue has no country assigned ("n/a"). *(`07_additional_analysis.sql`)*
 
 - The two final views (`gold.report_customers` and `gold.report_products`) group everything into one place so they can be plugged straight into Power BI or Tableau.
 
