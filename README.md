@@ -64,6 +64,7 @@ sql-retail-sales-analytics/
 
 ## Notes & Findings
 
+- **Bikes** and the **United States** are the main revenue drivers across the catalog and regions
 - Most customers are in the **New** group (<12 months of purchase history), followed by **Regular** and a smaller core of **VIP** buyers (over 5,000 in sales and 12+ months active).
 - Most products fall into the lower-to-mid cost ranges (`Below 100` and `100–500`), while expensive items (`Above 1,000`) are a much smaller part of the catalog.
 - The two final views (`gold.report_customers` and `gold.report_products`) group everything into one place so they can be plugged straight into Power BI or Tableau.
