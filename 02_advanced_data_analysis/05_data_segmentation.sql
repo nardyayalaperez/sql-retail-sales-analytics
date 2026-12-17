@@ -46,27 +46,31 @@ WITH customer_spending AS (
 SELECT
 c.customer_key,
 SUM(f.sales_amount) AS total_spending,
-MIN(order_date) AS first_order,
-MAX(order_date) AS last_order,
-DATEDIFF(MONTH, MIN(order_date), MAX(order_date)) AS lifespan
+DATEDIFF(MONTH, MIN(f.order_date), MAX(f.order_date)) AS lifespan
 FROM gold.fact_sales f
 LEFT JOIN gold.dim_customers c
 ON f.customer_key = c.customer_key
-GROUP BY c.customer_key)
-
+GROUP BY c.customer_key
+),
+segmented AS (
+SELECT
+customer_key,
+total_spending,
+CASE WHEN lifespan >= 12 AND total_spending > 5000 THEN 'VIP'
+     WHEN lifespan >= 12 AND total_spending <= 5000 THEN 'Regular'
+     ELSE 'New'
+END AS customer_segment
+FROM customer_spending
+)
 SELECT
 customer_segment,
-COUNT(customer_key) AS total_customers
-FROM(
-    SELECT
-    customer_key,
-    CASE WHEN lifespan >= 12 and total_spending > 5000 THEN 'VIP'
-         WHEN lifespan >= 12 and total_spending <= 5000 THEN 'Regular'
-         ELSE 'New'
-    END AS customer_segment
-    FROM customer_spending )t
+COUNT(*) AS total_customers,
+CONCAT(CAST(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER () AS DECIMAL(5,2)), '%') AS pct_customers,
+SUM(total_spending) AS segment_revenue,
+CONCAT(CAST(SUM(total_spending) * 100.0 / SUM(SUM(total_spending)) OVER () AS DECIMAL(5,2)), '%') AS pct_revenue
+FROM segmented
 GROUP BY customer_segment
-ORDER BY total_customers DESC
+ORDER BY total_customers DESC;
 
 /*
 - The largest group belongs to the 'New' segment (customers with less than 12 months 
