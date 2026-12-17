@@ -73,8 +73,14 @@ GROUP BY customer_segment
 ORDER BY total_customers DESC;
 
 /*
-- The largest group belongs to the 'New' segment (customers with less than 12 months 
-  of purchasing history).
-- 'Regular' customers represent the second largest group (~2,000 customers), followed 
-  closely by a solid base of 'VIP' customers (~1,600+ high-value loyal buyers).
+- Customers by segment (18,484 in total):
+    New:     14,631 customers (79.15%) -> 11,087,145 in revenue (37.77%)
+    Regular:  2,198 customers (11.89%) ->  7,495,783 in revenue (25.53%)
+    VIP:      1,655 customers  (8.95%) -> 10,773,322 in revenue (36.70%)
+- 'New' is by far the largest group (less than 12 months between first and last
+  purchase; this includes one-time buyers).
+- VIP customers are under 9% of the base but generate over a third of revenue.
+  On average a VIP spends about 8.6x more than a New customer (~6,510 vs ~758).
+- Business implication: protect the VIP core with a loyalty program, and run a
+  retention campaign to turn New customers into repeat buyers.
 */
