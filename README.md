@@ -1,6 +1,30 @@
 # Retail Sales Analysis (SQL Server)
 
-This project is split into two parts: first, an **exploratory data analysis (EDA)** to understand the retail star schema and core business metrics, second, a **more advanced analysis** using window functions, CTEs, segmentation, and reusable reporting views.
+Analysis of a bike retailer's sales data to understand which products, countries and customers drive revenue, and where the business is most exposed. The project has two parts: an exploratory data analysis (EDA) of the star schema, and an advanced analysis with window functions, CTEs, segmentation and reusable reporting views.
+
+## Key Findings
+
+- **Revenue is highly concentrated in one category.** Bikes generate **96.46%** of total revenue (28.3M of 29.4M), while Accessories (2.39%) and Clothing (1.16%) together contribute only 3.54%. *Recommendation:* boost cross-selling of Accessories and Clothing to bike buyers. *(see `04_part_to_whole_analysis.sql`)*
+
+- **Two markets drive most of the revenue.** The United States (31.21%) and Australia (30.86%) together account for 62.07% of sales, followed by the United Kingdom (11.55%). *(`07_additional_analysis.sql`)*
+
+- **A small VIP core generates over a third of revenue.** VIP customers are only 8.95% of the base (1,655 of 18,484) but generate 36.70% of revenue, spending on average about 8.6x more than a New customer (~6,510 vs ~758). *Recommendation:* a loyalty program to protect this segment. *(`05_data_segmentation.sql`)*
+
+- **Most customers have a short purchase history.** 79.15% (14,631) are in the New segment (under 12 months between first and last purchase, which includes one-time buyers) and they generate 37.77% of revenue. *Recommendation:* a retention campaign aimed at second purchases. *(`05_data_segmentation.sql`)*
+
+- **165 catalog products have never been sold**, nearly all of them in the Components category, which has no sales at all. Seven products (pedals) have no category assigned (NULL), a data quality issue to fix at the source. Also, 0.77% of revenue has no country assigned ("n/a"). *(see `07_additional_analysis.sql`)*
+
+- The two final views (`gold.report_customers` and `gold.report_products`) group everything into one place so they can be plugged straight into Power BI or Tableau.
+
+### Customer segments
+
+| Segment | Customers | % of customers | Revenue | % of revenue |
+|---|---|---|---|---|
+| New | 14,631 | 79.15% | 11,087,145 | 37.77% |
+| Regular | 2,198 | 11.89% | 7,495,783 | 25.53% |
+| VIP | 1,655 | 8.95% | 10,773,322 | 36.70% |
+
+**Segment rules:** VIP = 12+ months between first and last purchase and more than 5,000 in total spending. Regular = 12+ months and 5,000 or less. New = less than 12 months. Thresholds defined to separate long-term high-value buyers (VIP) from lower-spend repeat buyers (Regular) and recent or one-time buyers (New).
 
 ## Part 1: Exploratory Data Analysis (EDA)
 Questions I wanted to answer first to understand the data:
@@ -60,17 +84,6 @@ sql-retail-sales-analytics/
 - Layered CTEs to separate data prep, aggregations, and final KPI calculations
 - `NULLIF`, `CASE WHEN`, and `CAST(... AS FLOAT)` to avoid division-by-zero and integer division issues
 - Views (`DROP VIEW` / `CREATE VIEW`) so the final customer and product reports can be reused directly
-
-
-## Notes & Findings
-
-- **Bikes** and the **United States** are the main revenue drivers across the catalog and regions
-- Most customers are in the **New** group (<12 months of purchase history), followed by **Regular** and a smaller core of **VIP** buyers (over 5,000 in sales and 12+ months active).
-- Most products fall into the lower-to-mid cost ranges (`Below 100` and `100–500`), while expensive items (`Above 1,000`) are a much smaller part of the catalog.
-- The two final views (`gold.report_customers` and `gold.report_products`) group everything into one place so they can be plugged straight into Power BI or Tableau.
-
-## How to run it
-Download the dataset from Data with Baraa's SQL Data Analytics project, load it into SQL Server, and run the scripts in `01_exploratory_data_analysis/` and `02_advanced_data_analysis/` in order.
 
 ## Credits
 Dataset and base schema from [Data with Baraa](https://www.youtube.com/@DataWithBaraa). I wrote the queries, comments, extra analysis (`07_additional_analysis.sql`), and documentation while working through and extending the project.
